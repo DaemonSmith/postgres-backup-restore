@@ -1,0 +1,69 @@
+services:
+  # MinIO S3-compatible storage
+  minio:
+    image: minio/minio:latest
+    container_name: backup-minio
+    environment:
+      MINIO_ROOT_USER: admin
+      MINIO_ROOT_PASSWORD: password123
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+
+  # PostgreSQL database
+  postgres:
+    image: postgres:15-alpine
+    container_name: backup-postgres
+    environment:
+      POSTGRES_DB: demo_db
+      POSTGRES_USER: demo_user
+      POSTGRES_PASSWORD: demo_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # Backup service
+  backup-service:
+    image: alpine:latest
+    container_name: backup-service
+    depends_on:
+      - minio
+      - postgres
+    environment:
+      - MINIO_ENDPOINT=minio:9000
+      - MINIO_ACCESS_KEY=admin
+      - MINIO_SECRET_KEY=password123
+      - POSTGRES_HOST=postgres
+      - POSTGRES_DB=demo_db
+      - POSTGRES_USER=demo_user
+      - POSTGRES_PASSWORD=demo_pass
+      - BACKUP_SCHEDULE=0 2 * * *
+    volumes:
+      - ./scripts:/scripts
+    working_dir: /scripts
+    command: >
+      sh -c "
+        apk add --no-cache postgresql-client aws-cli dcron &&
+        echo '$BACKUP_SCHEDULE /scripts/backup.sh >> /var/log/backup.log 2>&1' > /etc/crontabs/root &&
+        echo '0 3 * * 0 /scripts/verify-backups.sh >> /var/log/verify.log 2>&1' >> /etc/crontabs/root &&
+        crond -f -d 8 &
+        sleep infinity
+      "
+
+  # Simple web dashboard
+  web:
+    image: nginx:alpine
+    container_name: backup-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/usr/share/nginx/html
+
+volumes:
+  minio_data:
+  postgres_data:

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Backup & Restore Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f5f5f5; }
+        .container { max-width: 800px; background: white; padding: 30px; border-radius: 10px; }
+        .header { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; }
+        .section { margin: 20px 0; padding: 20px; background: #f8f9fa; border-radius: 5px; }
+        .btn { padding: 10px 20px; background: #007bff; color: white; text-decoration: none; border-radius: 5px; margin: 5px; display: inline-block; }
+        .status { padding: 5px 10px; border-radius: 3px; font-weight: bold; }
+        .running { background: #d4edda; color: #155724; }
+        pre { background: #000; color: #0f0; padding: 10px; border-radius: 3px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Backup & Restore Dashboard</h1>
+            <p>Automated database backups with one-click restore</p>
+        </div>
+        
+        <div class="section">
+            <h3>Service Status</h3>
+            <p>PostgreSQL: <span class="status running">Running</span></p>
+            <p>MinIO Storage: <span class="status running">Running</span></p>
+            <p>Backup Service: <span class="status running">Ready</span></p>
+        </div>
+        
+        <div class="section">
+            <h3>Quick Actions</h3>
+            <a href="http://localhost:9001" target="_blank" class="btn">Open MinIO Console</a>
+            <a href="#" onclick="alert('Use: docker exec backup-service /scripts/backup.sh')" class="btn">Backup Commands</a>
+        </div>
+        
+        <div class="section">
+            <h3>Sample Commands</h3>
+            <pre># Run backup
+docker exec backup-service /scripts/backup.sh
+
+# Show database data  
+docker exec backup-postgres psql -U demo_user -d demo_db -c "SELECT * FROM users;"
+
+# Simulate data loss
+docker exec backup-postgres psql -U demo_user -d demo_db -c "DELETE FROM users;"
+
+# Restore from backup
+docker exec backup-service /scripts/restore.sh</pre>
+        </div>
+    </div>
+</body>
+</html>

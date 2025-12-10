@@ -2,7 +2,7 @@
 
 **Automated database backups with lightning-fast restore using Docker, PostgreSQL, and MinIO S3-compatible storage.**
 
-## 🚨 The Problem
+## The Problem
 
 Businesses lose critical data every day due to:
 - **Hardware failures** - Servers crash without warning
@@ -12,15 +12,15 @@ Businesses lose critical data every day due to:
 
 **Real impact**: Every hour of downtime costs businesses $5,600 on average. A single data loss can cost millions.
 
-## ✅ The Solution
+## The Solution
 
 This automated backup system provides:
-- **🤖 Zero-touch backups** - Fully automated, no manual work
-- **⚡ 30-second restore** - Get your data back in under a minute
-- **🔒 Reliable storage** - S3-compatible object storage (AWS,MinIO)
-- **✅ Verified backups** - Every backup is automatically tested
-- **🗄️ Smart cleanup** - Keeps 30 days, removes old backups automatically
-- **📊 Easy monitoring** - Visual dashboard shows backup status
+- **Zero-touch backups** - Fully automated, no manual work
+- **30-second restore** - Get your data back in under a minute
+- **Reliable storage** - S3-compatible object storage (AWS,MinIO)
+- **Verified backups** - Every backup is automatically tested
+- **Smart cleanup** - Keeps 30 days, removes old backups automatically
+- **Easy monitoring** - Visual dashboard shows backup status
 
 ## Business Benefits
 
@@ -30,7 +30,7 @@ This automated backup system provides:
 - **Peace of mind** - Know your data is always protected
 - **Scale easily** - Works for small apps to large databases
 
-## 🚀 Quick Start
+## Quick Start
 
 ### What You Need
 - Docker and Docker Compose installed
@@ -66,17 +66,17 @@ BACKUP_SCHEDULE=0 2 * * *
 #### Backup Testing (2-Level Verification)
 Level 1: Immediate (every backup)
 
-✅ Checks dump file isn't empty
-✅ Verifies upload completed successfully
-✅ Compares local vs remote file sizes
-✅ Confirms it's a valid PostgreSQL dump
+Checks dump file isn't empty
+Verifies upload completed successfully
+Compares local vs remote file sizes
+Confirms it's a valid PostgreSQL dump
 
 Level 2: Weekly (Sundays at 3 AM)
 
-✅ Downloads latest backup
-✅ Tests file integrity
-✅ Validates SQL syntax
-✅ Checks minimum file size requirements
+Downloads latest backup
+Tests file integrity
+Validates SQL syntax
+Checks minimum file size requirements
 
 #### View Automation Status
 
